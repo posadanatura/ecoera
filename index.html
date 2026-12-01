@@ -204,6 +204,8 @@ main a[data-nav],nav a[data-nav],footer a[data-nav]{transition:background-color 
 main a[data-nav]:hover,nav a[data-nav]:hover{transform:translateY(-2px)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 a{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
+[data-pin-text] h3,[data-pin-text] p{animation:none}
+@media (max-width:899px){[data-pin-wrap]{height:auto !important}[data-pin-box]{position:relative !important;top:auto !important;height:auto !important}[data-pin-view]{height:auto !important;-webkit-mask-image:none !important;mask-image:none !important}[data-pin-text]{transform:none !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 <style>:root{--cream:#F5EEE6;--sand:#EAE0D3;--sand2:#E0D3C2;--tint:#EFE7DC;--ink:#1B110C;--deep:#2A1C14;--body:#332016;--muted:#7A6450;--acc:#C55C2E;--gold:#D89A1D;--teal:#5F9798;--river:#113A4C;--river2:#15485E;--river-glow:#8BD5E8}</style>
@@ -273,13 +275,15 @@ a{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
   </section>
 
   <section data-screen-label="Ridge to river" style="background:var(--cream);padding:clamp(72px,12vh,150px) clamp(20px,4vw,56px)">
-    <div style="max-width:1400px;margin:0 auto;border-radius:24px;overflow:clip;background:radial-gradient(70% 60% at 100% 100%,color-mix(in srgb,var(--river2) 90%,transparent),transparent 70%),var(--river);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start">
-      <div data-pg-col="1" style="position:sticky;top:70px;height:calc(100vh - 70px)">
+    <div data-pin-wrap="1" style="max-width:1400px;margin:0 auto">
+    <div data-pin-box="1" style="position:sticky;top:12vh;height:76vh;border-radius:24px;overflow:clip;background:radial-gradient(70% 60% at 100% 100%,color-mix(in srgb,var(--river2) 90%,transparent),transparent 70%),var(--river);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));grid-template-rows:minmax(0,1fr)">
+      <div data-pg-col="1" style="position:relative;height:100%">
           <img loading="lazy" src="assets/ee-river-dusk-w.jpg" alt="The Naranjo River at dusk below the reserve" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%">
           <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--river) 12%,transparent) 36%,color-mix(in srgb,var(--river) 58%,transparent) 68%,color-mix(in srgb,var(--river) 90%,transparent) 87%,var(--river) 100%)"></div>
       </div>
-      <div style="display:flex;flex-direction:column;padding:clamp(40px,7vh,80px) clamp(24px,4vw,64px) clamp(40px,7vh,80px) clamp(24px,4.5vw,72px)">
-        <div data-pg-mobile="1" style="position:relative;aspect-ratio:4/3;margin:calc(-1 * clamp(40px,7vh,80px)) calc(-1 * clamp(24px,4vw,64px)) clamp(16px,4vw,28px) calc(-1 * clamp(24px,4.5vw,72px))"><img loading="lazy" src="assets/ee-river-dusk-w.jpg" alt="The Naranjo River at dusk below the reserve" style="width:100%;height:100%;object-fit:cover;object-position:100% 50%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--river) 55%,transparent) 70%,var(--river) 100%)"></div></div>
+      <div data-pin-view="1" style="position:relative;height:100%;overflow:clip;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%)">
+      <div data-pin-text="1" style="display:flex;flex-direction:column;padding:clamp(56px,11vh,100px) clamp(24px,4vw,64px) clamp(56px,11vh,100px) clamp(24px,4.5vw,72px);will-change:transform">
+        <div data-pg-mobile="1" style="position:relative;aspect-ratio:4/3;margin:calc(-1 * clamp(56px,11vh,100px)) calc(-1 * clamp(24px,4vw,64px)) clamp(16px,4vw,28px) calc(-1 * clamp(24px,4.5vw,72px))"><img loading="lazy" src="assets/ee-river-dusk-w.jpg" alt="The Naranjo River at dusk below the reserve" style="width:100%;height:100%;object-fit:cover;object-position:100% 50%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--river) 55%,transparent) 70%,var(--river) 100%)"></div></div>
         <div data-pg-item="0" style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:clamp(36px,7vh,80px) 0;border-top:1px solid color-mix(in srgb,var(--cream) 16%,transparent);transition:opacity .6s ease;opacity:1">
           <span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--river-glow);padding-top:12px">01</span>
           <div style="display:flex;flex-direction:column;gap:14px">
@@ -308,6 +312,8 @@ a{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
           <a href="/science" data-nav="1" onClick="{{ goScience }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--cream) 40%,transparent);color:var(--cream);padding:15px 30px;border-radius:999px" style-hover="background-color:var(--cream);color:var(--river)">See the science</a>
         </div>
       </div>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -2313,6 +2319,15 @@ class Component extends DCLogic {
       const r = el.parentElement.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200 || this._hxReduce) return;
       el.style.transform = 'translate3d(0,' + (-(r.top + r.height / 2 - vh / 2) * +el.getAttribute('data-plx')).toFixed(1) + 'px,0)';
+    });
+    document.querySelectorAll('[data-pin-wrap]').forEach((wrap) => {
+      const box = wrap.querySelector('[data-pin-box]'), view = wrap.querySelector('[data-pin-view]'), text = wrap.querySelector('[data-pin-text]');
+      if (!box || !view || !text) return;
+      if (window.innerWidth < 900) { if (wrap._ph !== 0) { wrap._ph = 0; wrap._py = 0; wrap.style.height = ''; text.style.transform = ''; } return; }
+      const d = Math.max(0, text.offsetHeight - view.clientHeight), h = box.offsetHeight + d;
+      if (wrap._ph !== h) { wrap._ph = h; wrap.style.height = h + 'px'; }
+      const y = -Math.min(d, Math.max(0, window.innerHeight * 0.12 - wrap.getBoundingClientRect().top));
+      if (wrap._py !== y) { wrap._py = y; text.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; }
     });
     const wide = window.innerWidth >= 900;
     document.querySelectorAll('[data-pg-col]').forEach((c) => { c.style.display = wide ? 'block' : 'none'; });
