@@ -206,7 +206,7 @@ main a[data-nav]:hover,nav a[data-nav]:hover{transform:translateY(-2px)}
 a{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
-<style>:root{--cream:#F5EEE6;--sand:#EAE0D3;--sand2:#E0D3C2;--tint:#EFE7DC;--ink:#1B110C;--deep:#2A1C14;--body:#332016;--muted:#7A6450;--acc:#C55C2E;--gold:#D89A1D;--teal:#5F9798;--river:#113A4C}</style>
+<style>:root{--cream:#F5EEE6;--sand:#EAE0D3;--sand2:#E0D3C2;--tint:#EFE7DC;--ink:#1B110C;--deep:#2A1C14;--body:#332016;--muted:#7A6450;--acc:#C55C2E;--gold:#D89A1D;--teal:#5F9798;--river:#113A4C;--river2:#15485E;--river-glow:#8BD5E8}</style>
 </helmet>
 
 <div style="background:var(--cream)">
@@ -273,41 +273,39 @@ a{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
   </section>
 
   <section data-screen-label="Ridge to river" style="background:var(--cream);padding:clamp(72px,12vh,150px) clamp(20px,4vw,56px)">
-    <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,100px);align-items:start">
-      <div data-pg-col="1" style="position:sticky;top:12vh;height:76vh">
-          <div style="position:absolute;top:0;bottom:0;left:0;right:calc(-1 * clamp(40px,6vw,100px));border-radius:24px 0 0 24px;overflow:hidden;background:var(--cream)">
-            <img loading="lazy" src="assets/ee-river-dusk-w.jpg" alt="The Naranjo River at dusk below the reserve" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%">
-            <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,transparent 36%,color-mix(in srgb,var(--river) 16%,transparent) 45%,color-mix(in srgb,var(--river) 64%,transparent) 55%,var(--river) 63%,var(--river) 67%,#2F6079 75%,#6E97AB 83%,#B5CBD2 90%,#E4E7E1 96%,var(--cream) 100%)"></div>
-          </div>
+    <div style="max-width:1400px;margin:0 auto;border-radius:24px;overflow:clip;background:radial-gradient(70% 60% at 100% 100%,color-mix(in srgb,var(--river2) 90%,transparent),transparent 70%),var(--river);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start">
+      <div data-pg-col="1" style="position:sticky;top:70px;height:calc(100vh - 70px)">
+          <img loading="lazy" src="assets/ee-river-dusk-w.jpg" alt="The Naranjo River at dusk below the reserve" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--river) 12%,transparent) 36%,color-mix(in srgb,var(--river) 58%,transparent) 68%,color-mix(in srgb,var(--river) 90%,transparent) 87%,var(--river) 100%)"></div>
       </div>
-      <div style="display:flex;flex-direction:column">
-        <div data-pg-mobile="1" style="position:relative;aspect-ratio:1/1;border-radius:18px 18px 0 0;overflow:hidden;background:var(--cream);margin-bottom:clamp(4px,2vw,12px)"><img loading="lazy" src="assets/ee-river-dusk-w.jpg" alt="The Naranjo River at dusk below the reserve" style="position:absolute;top:0;left:0;width:100%;height:80%;object-fit:cover;object-position:35% 50%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,transparent 50%,color-mix(in srgb,var(--river) 16%,transparent) 56%,color-mix(in srgb,var(--river) 64%,transparent) 64%,var(--river) 71%,var(--river) 75%,#2F6079 81%,#6E97AB 87%,#B5CBD2 93%,#E4E7E1 97%,var(--cream) 100%)"></div></div>
-        <div data-pg-item="0" style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:clamp(36px,7vh,80px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);transition:opacity .6s ease;opacity:1">
-          <span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--acc);padding-top:12px">01</span>
+      <div style="display:flex;flex-direction:column;padding:clamp(40px,7vh,80px) clamp(24px,4vw,64px) clamp(40px,7vh,80px) clamp(24px,4.5vw,72px)">
+        <div data-pg-mobile="1" style="position:relative;aspect-ratio:4/3;margin:calc(-1 * clamp(40px,7vh,80px)) calc(-1 * clamp(24px,4vw,64px)) clamp(16px,4vw,28px) calc(-1 * clamp(24px,4.5vw,72px))"><img loading="lazy" src="assets/ee-river-dusk-w.jpg" alt="The Naranjo River at dusk below the reserve" style="width:100%;height:100%;object-fit:cover;object-position:100% 50%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--river) 55%,transparent) 70%,var(--river) 100%)"></div></div>
+        <div data-pg-item="0" style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:clamp(36px,7vh,80px) 0;border-top:1px solid color-mix(in srgb,var(--cream) 16%,transparent);transition:opacity .6s ease;opacity:1">
+          <span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--river-glow);padding-top:12px">01</span>
           <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="font-size:14px;font-weight:600;color:var(--muted)">250 m – 1,100 m</div>
-            <h3 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin:0">The ridge to the river</h3>
-            <p style="font-size:clamp(15.5px,1.3vw,17px);line-height:1.8;color:var(--body);margin:0;max-width:52ch">The reserve rises from the Naranjo River at 250 meters to a ridgeline above 1,100. Across that gradient are primary and secondary rainforest, headwater streams, waterfalls, and forest corridors within the Paso de la Danta and UNESCO's Savegre Biosphere Reserve.</p>
+            <div style="font-size:14px;font-weight:600;color:#A9C3CE">250 m – 1,100 m</div>
+            <h3 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;color:var(--cream);margin:0">The ridge to the river</h3>
+            <p style="font-size:clamp(15.5px,1.3vw,17px);line-height:1.8;color:#C9D6DC;margin:0;max-width:52ch">The reserve rises from the Naranjo River at 250 meters to a ridgeline above 1,100. Across that gradient are primary and secondary rainforest, headwater streams, waterfalls, and forest corridors within the Paso de la Danta and UNESCO's Savegre Biosphere Reserve.</p>
           </div>
         </div>
-        <div data-pg-item="1" style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:clamp(36px,7vh,80px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);transition:opacity .6s ease;opacity:0.32">
-          <span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--acc);padding-top:12px">02</span>
+        <div data-pg-item="1" style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:clamp(36px,7vh,80px) 0;border-top:1px solid color-mix(in srgb,var(--cream) 16%,transparent);transition:opacity .6s ease;opacity:0.32">
+          <span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--river-glow);padding-top:12px">02</span>
           <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="font-size:14px;font-weight:600;color:var(--muted)">5 communities</div>
-            <h3 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin:0">The water</h3>
-            <p style="font-size:clamp(15.5px,1.3vw,17px);line-height:1.8;color:var(--body);margin:0;max-width:52ch">Five communities drink water that starts in this watershed. Tree roots intercept rainfall, slow it down, filter sediment, and push it into the karst limestone aquifer. Clear the slopes and you lose that: faster runoff, more erosion, and degraded water quality for everyone downstream.</p>
+            <div style="font-size:14px;font-weight:600;color:#A9C3CE">5 communities</div>
+            <h3 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;color:var(--cream);margin:0">The water</h3>
+            <p style="font-size:clamp(15.5px,1.3vw,17px);line-height:1.8;color:#C9D6DC;margin:0;max-width:52ch">Five communities drink water that starts in this watershed. Tree roots intercept rainfall, slow it down, filter sediment, and push it into the karst limestone aquifer. Clear the slopes and you lose that: faster runoff, more erosion, and degraded water quality for everyone downstream.</p>
           </div>
         </div>
-        <div data-pg-item="2" style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:clamp(36px,7vh,80px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);transition:opacity .6s ease;opacity:0.32">
-          <span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--acc);padding-top:12px">03</span>
+        <div data-pg-item="2" style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:clamp(36px,7vh,80px) 0;border-top:1px solid color-mix(in srgb,var(--cream) 16%,transparent);transition:opacity .6s ease;opacity:0.32">
+          <span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--river-glow);padding-top:12px">03</span>
           <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="font-size:14px;font-weight:600;color:var(--muted)">At the edges</div>
-            <h3 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin:0">The pressure</h3>
-            <p style="font-size:clamp(15.5px,1.3vw,17px);line-height:1.8;color:var(--body);margin:0;max-width:52ch">Without protection, old-growth trees are logged first and hunting spreads along boundaries and new routes. Roads split the forest into isolated patches, and cleared slopes give way in storms, as they did in 2008.</p>
+            <div style="font-size:14px;font-weight:600;color:#A9C3CE">At the edges</div>
+            <h3 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;color:var(--cream);margin:0">The pressure</h3>
+            <p style="font-size:clamp(15.5px,1.3vw,17px);line-height:1.8;color:#C9D6DC;margin:0;max-width:52ch">Without protection, old-growth trees are logged first and hunting spreads along boundaries and new routes. Roads split the forest into isolated patches, and cleared slopes give way in storms, as they did in 2008.</p>
           </div>
         </div>
-        <div style="border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-top:clamp(28px,3.4vw,40px);display:flex;flex-wrap:wrap;gap:10px">
-          <a href="/science" data-nav="1" onClick="{{ goScience }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);padding:15px 30px;border-radius:999px" style-hover="background-color:var(--ink);color:var(--cream)">See the science</a>
+        <div style="border-top:1px solid color-mix(in srgb,var(--cream) 16%,transparent);padding-top:clamp(28px,3.4vw,40px);display:flex;flex-wrap:wrap;gap:10px">
+          <a href="/science" data-nav="1" onClick="{{ goScience }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--cream) 40%,transparent);color:var(--cream);padding:15px 30px;border-radius:999px" style-hover="background-color:var(--cream);color:var(--river)">See the science</a>
         </div>
       </div>
     </div>
