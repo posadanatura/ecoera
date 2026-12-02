@@ -21,6 +21,18 @@ If a WebP copy is missing, the site simply uses the JPG.
 In `index.html`, keep `loading="lazy"` before `src` on any new `<img>`; otherwise the
 browser downloads the photo immediately instead of when it scrolls into view.
 
+## Home banner video
+
+The home banner shows the photo `assets/home-hero-river-w.jpg` first, then fades in a
+looping video: `assets/home-hero-video-1080.mp4` on screens 900 px and wider,
+`assets/home-hero-video-720.mp4` on phones. Browsers only autoplay silent video, so it
+starts muted and the round button at the top right turns the sound on. Visitors whose
+device asks for reduced motion or data saving keep the still photo.
+
+To replace the video, export both sizes under the same names as H.264 MP4 with AAC sound
+and `-movflags +faststart` (so it starts playing before it has fully downloaded), and keep
+each file well under 50 MB.
+
 ## Analytics
 
 Google Analytics 4 is set up in the `<head>` of `index.html`. Put the web stream's Measurement

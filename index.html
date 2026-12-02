@@ -248,12 +248,13 @@ a{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
 <main style="background:var(--cream)">
 
   <section data-screen-label="Home hero" style="position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--ink)">
-    <div style="position:absolute;inset:-12% 0"><img data-plx="0.3" src="assets/home-hero-river-w.jpg" alt="A river running through dense rainforest, seen from above" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;object-position:27% 45%;will-change:transform"></div>
+    <div style="position:absolute;inset:-12% 0"><img data-plx="0.3" src="assets/home-hero-river-w.jpg" alt="A river running through dense rainforest, seen from above" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;object-position:27% 45%;will-change:transform"><video data-hero-video="1" data-plx="0.3" data-src-lg="assets/home-hero-video-1080.mp4" data-src-sm="assets/home-hero-video-720.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;will-change:transform"></video></div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 42%,transparent) 0%,color-mix(in srgb,var(--ink) 12%,transparent) 26%,color-mix(in srgb,var(--ink) 38%,transparent) 52%,color-mix(in srgb,var(--ink) 90%,transparent) 100%)"></div>
     <div style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,4vw,56px) clamp(28px,8vh,96px);text-shadow:0 1px 2px color-mix(in srgb,var(--ink) 35%,transparent),0 2px 28px color-mix(in srgb,var(--ink) 45%,transparent)">
       <div aria-hidden="true" style="font-family: 'EB Garamond',serif; font-weight: 400; font-size: clamp(64px,calc(58px + 11.9vw),300px); line-height: .8; letter-spacing: -.05em; margin-left: -.028em; color: var(--cream); white-space: nowrap">Eco Era</div>
       <h1 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(24px,calc(18px + 1.65vw),46px);line-height:1.08;letter-spacing:-.015em;color:var(--cream);margin:clamp(6px,.8vw,14px) 0 0;max-width:13.5em;text-wrap:balance">This forest has stood for centuries, <em style="font-style:italic">now its future rests with us.</em></h1>
     </div>
+    <button type="button" data-hero-sound="1" aria-label="Turn sound on" aria-pressed="false" style="position:absolute;top:calc(70px + clamp(12px,2vw,24px));right:clamp(16px,3vw,40px);z-index:2;width:46px;height:46px;border-radius:999px;border:1px solid color-mix(in srgb,var(--cream) 55%,transparent);background:color-mix(in srgb,var(--ink) 38%,transparent);color:var(--cream);display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)"></button>
   </section>
 
   <section data-screen-label="Mission" style="background:var(--cream);padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(64px,8vw,112px)">
@@ -2406,7 +2407,36 @@ class Component extends DCLogic {
     }
   }
 
+  heroVideo() {
+    const v = document.querySelector('[data-hero-video]'), btn = document.querySelector('[data-hero-sound]');
+    if (this._hvObs) { this._hvObs.disconnect(); this._hvObs = null; }
+    if (!v || !btn) return;
+    const conn = navigator.connection || {};
+    // keep the still photo for people who ask for less motion or less data
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData) return;
+    const play = () => { const q = v.play(); if (q && q.catch) q.catch(() => {}); };
+    if (!v._ee) {
+      v._ee = 1;
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+      v.src = window.innerWidth >= 900 ? v.getAttribute('data-src-lg') : v.getAttribute('data-src-sm');
+      v.addEventListener('playing', () => { v.style.opacity = '1'; });
+      const spk = '<path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/>';
+      const off = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + spk + '<path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      const on = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + spk + '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      const paint = () => { const s = !v.muted; btn.innerHTML = s ? on : off; btn.setAttribute('aria-pressed', s ? 'true' : 'false'); btn.setAttribute('aria-label', s ? 'Turn sound off' : 'Turn sound on'); };
+      btn.addEventListener('click', () => { v.muted = !v.muted; if (v.paused) play(); paint(); });
+      paint(); btn.style.display = 'flex';
+    }
+    play();
+    // pause while the banner is off screen
+    if ('IntersectionObserver' in window) {
+      this._hvObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) play(); else v.pause(); }), { threshold: 0.05 });
+      this._hvObs.observe(v.parentElement);
+    }
+  }
+
   wire() {
+    setTimeout(() => this.heroVideo(), 80);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (this.io) this.io.disconnect();
     if (reduce) return;
