@@ -206,6 +206,7 @@ main a[data-nav]:hover,nav a[data-nav]:hover{transform:translateY(-2px)}
 a{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
 [data-pin-text] h3,[data-pin-text] p{animation:none}
 @media (max-width:899px){[data-pin-wrap]{height:auto !important}[data-pin-box]{position:relative !important;top:auto !important;height:auto !important}[data-pin-view]{height:auto !important;-webkit-mask-image:none !important;mask-image:none !important}[data-pin-text]{transform:none !important}}
+main section img[data-hero-poster]{animation:none}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 <style>:root{--cream:#F5EEE6;--sand:#EAE0D3;--sand2:#E0D3C2;--tint:#EFE7DC;--ink:#1B110C;--deep:#2A1C14;--body:#332016;--muted:#7A6450;--acc:#C55C2E;--gold:#D89A1D;--teal:#5F9798;--river:#113A4C;--river2:#15485E;--river-glow:#8BD5E8}</style>
@@ -248,7 +249,7 @@ a{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
 <main style="background:var(--cream)">
 
   <section data-screen-label="Home hero" style="position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--ink)">
-    <div style="position:absolute;inset:-12% 0"><img data-plx="0.3" src="assets/home-hero-video-poster.jpg" alt="A river running through a steep forested gorge" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;object-position:center;will-change:transform"><video data-hero-video="1" data-plx="0.3" data-src-lg="assets/home-hero-video-1080.mp4" data-src-sm="assets/home-hero-video-720.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;will-change:transform"></video></div>
+    <div style="position:absolute;inset:-12% 0"><img data-plx="0.3" data-hero-poster="1" src="assets/home-hero-video-poster.jpg" alt="A river running through a steep forested gorge" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;object-position:center;will-change:transform"><video data-hero-video="1" data-plx="0.3" data-src-lg="assets/home-hero-video-1080.mp4" data-src-sm="assets/home-hero-video-720.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;will-change:transform"></video></div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 42%,transparent) 0%,color-mix(in srgb,var(--ink) 12%,transparent) 26%,color-mix(in srgb,var(--ink) 38%,transparent) 52%,color-mix(in srgb,var(--ink) 90%,transparent) 100%)"></div>
     <div style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,4vw,56px) clamp(28px,8vh,96px);text-shadow:0 1px 2px color-mix(in srgb,var(--ink) 35%,transparent),0 2px 28px color-mix(in srgb,var(--ink) 45%,transparent)">
       <div aria-hidden="true" style="font-family: 'EB Garamond',serif; font-weight: 400; font-size: clamp(64px,calc(58px + 11.9vw),300px); line-height: .8; letter-spacing: -.05em; margin-left: -.028em; color: var(--cream); white-space: nowrap">Eco Era</div>
@@ -2414,23 +2415,28 @@ class Component extends DCLogic {
     const conn = navigator.connection || {};
     // keep the still photo for people who ask for less motion or less data
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData) return;
-    const play = () => { const q = v.play(); if (q && q.catch) q.catch(() => {}); };
+    const play = () => { if (!v._ready) return; const q = v.play(); if (q && q.catch) q.catch(() => {}); };
     if (!v._ee) {
       v._ee = 1;
-      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
-      v.src = window.innerWidth >= 900 ? v.getAttribute('data-src-lg') : v.getAttribute('data-src-sm');
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
       v.addEventListener('playing', () => { v.style.opacity = '1'; });
+      // start only when enough is downloaded to play without stalling (or after 6 s, whichever comes first)
+      const ready = () => { if (v._ready) return; v._ready = 1; clearTimeout(v._rt); if (!v._off) play(); };
+      v.addEventListener('canplaythrough', ready, { once: true });
+      v._rt = setTimeout(ready, 6000);
+      v.src = window.innerWidth >= 900 ? v.getAttribute('data-src-lg') : v.getAttribute('data-src-sm');
+      v.load();
       const spk = '<path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/>';
       const off = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + spk + '<path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
       const on = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + spk + '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
       const paint = () => { const s = !v.muted; btn.innerHTML = s ? on : off; btn.setAttribute('aria-pressed', s ? 'true' : 'false'); btn.setAttribute('aria-label', s ? 'Turn sound off' : 'Turn sound on'); };
-      btn.addEventListener('click', () => { v.muted = !v.muted; if (v.paused) play(); paint(); });
+      btn.addEventListener('click', () => { v.muted = !v.muted; if (v.paused) { v._ready = 1; clearTimeout(v._rt); const q = v.play(); if (q && q.catch) q.catch(() => {}); } paint(); });
       paint(); btn.style.display = 'flex';
     }
     play();
     // pause while the banner is off screen
     if ('IntersectionObserver' in window) {
-      this._hvObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) play(); else v.pause(); }), { threshold: 0.05 });
+      this._hvObs = new IntersectionObserver((es) => es.forEach((e) => { v._off = !e.isIntersecting; if (e.isIntersecting) play(); else v.pause(); }), { threshold: 0.05 });
       this._hvObs.observe(v.parentElement);
     }
   }
