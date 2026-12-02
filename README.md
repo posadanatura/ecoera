@@ -23,15 +23,16 @@ browser downloads the photo immediately instead of when it scrolls into view.
 
 ## Home banner video
 
-The home banner shows the photo `assets/home-hero-river-w.jpg` first, then fades in a
-looping video: `assets/home-hero-video-1080.mp4` on screens 900 px and wider,
+The home banner opens on `assets/home-hero-video-poster.jpg`, a still of the video's
+first frame (so the start looks seamless), then fades in a looping video: `assets/home-hero-video-1080.mp4` on screens 900 px and wider,
 `assets/home-hero-video-720.mp4` on phones. Browsers only autoplay silent video, so it
 starts muted and the round button at the top right turns the sound on. Visitors whose
 device asks for reduced motion or data saving keep the still photo.
 
 To replace the video, export both sizes under the same names as H.264 MP4 with AAC sound
 and `-movflags +faststart` (so it starts playing before it has fully downloaded), and keep
-each file well under 50 MB.
+each file well under 50 MB. Replace the first-frame still too, or the banner will open on
+the old picture.
 
 ## Analytics
 
