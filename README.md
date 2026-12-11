@@ -2,8 +2,8 @@
 
 www.ecoera.org — hosted on Vercel, which rebuilds the site on every push to `main`.
 
-- `index.html` is the single source for all seven pages (home, wildlife, science,
-  visit, about, donate, funders).
+- `index.html` is the single source for all eight pages (home, wildlife, science,
+  visit, about, board, donate, funders).
 - `node build.mjs` writes the deployable site to `dist/`: one HTML file per page with
   its own title, description and canonical address, plus `sitemap.xml`. It also serves
   the WebP copy of each photo and makes sure each page downloads only its own photos

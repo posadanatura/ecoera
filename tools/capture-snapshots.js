@@ -1,5 +1,5 @@
 const { chromium } = require('playwright'); const fs=require('fs');
-const PAGES=[['home',null],['species','Wildlife'],['science','Science'],['posada','Visit'],['about','About'],['support','Donate'],['funders','__funders']];
+const PAGES=[['home',null],['species','Wildlife'],['science','Science'],['posada','Visit'],['about','About'],['board','__board'],['support','Donate'],['funders','__funders']];
 (async()=>{
  const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1360,height:900}});
  await p.goto('http://localhost:8767/'); await p.waitForTimeout(2500);
@@ -10,6 +10,7 @@ const PAGES=[['home',null],['species','Wildlife'],['science','Science'],['posada
      const byText=t=>navBtns.find(e=>e.textContent.trim()===t);
      if(id==='home') navBtns[0].click();
      else if(label==='__funders'){ byText('Donate').click(); }
+     else if(label==='__board'){ document.querySelector('footer a[href="/board"]').click(); }
      else byText(label).click();
    },[id,label]);
    await p.waitForTimeout(900);

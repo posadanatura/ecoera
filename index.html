@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Eco Era is a U.S. 501(c)(3) nonprofit protecting more than 10,000 acres of connected rainforest and watershed at Cerro Nara, Costa Rica, since 1991.">
 <meta name="twitter:image" content="https://www.ecoera.org/assets/ee-hero-aerial-w.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "Eco Era", "url": "https://www.ecoera.org/", "logo": "https://www.ecoera.org/apple-touch-icon.png", "image": "https://www.ecoera.org/assets/ee-hero-aerial-w.jpg", "email": "support@ecoera.org", "foundingDate": "1991", "nonprofitStatus": "Nonprofit501c3", "taxID": "68-0286784", "description": "Eco Era is a U.S. 501(c)(3) nonprofit protecting more than 10,000 acres of connected rainforest and watershed at Cerro Nara, Costa Rica, since 1991.", "areaServed": "Cerro Nara, Costa Rica"}</script>
-<script type="application/json" id="ee-pages">{"home": {"path": "/", "title": "Eco Era · Protecting the Rainforest of Cerro Nara, Costa Rica", "desc": "Eco Era is a U.S. 501(c)(3) nonprofit protecting more than 10,000 acres of connected rainforest and watershed at Cerro Nara, Costa Rica, since 1991."}, "species": {"path": "/species", "title": "Wildlife of the Cerro Nara Rainforest · Eco Era", "desc": "Jaguars, tapirs, ocelots, scarlet macaws and hundreds more species documented on the Eco Era reserve in Costa Rica, including 54 mammals, 166 birds, 30 amphibians and 35 reptiles."}, "science": {"path": "/science", "title": "Rainforest Science at Cerro Nara · Eco Era", "desc": "Biological surveys, wildlife monitoring and water sampling from the headwaters to the river: how Eco Era studies the Costa Rican rainforest it protects."}, "posada": {"path": "/posada-natura", "title": "Visit the Rainforest at Posada Natura · Eco Era", "desc": "Stay at Posada Natura on the Naranjo River, in the same Costa Rican rainforest Eco Era protects. Time on the land helps sustain the conservation work."}, "about": {"path": "/about", "title": "About Eco Era · Protecting Cerro Nara Since 1991", "desc": "Since 1991, a collective of families has kept this Costa Rican rainforest intact. How Eco Era began, and how its work has grown."}, "support": {"path": "/support", "title": "Donate to Eco Era · Help Protect a Living Rainforest", "desc": "Give monthly or once to protect the forest's water, wildlife, old-growth trees and corridors. Eco Era is a U.S. 501(c)(3) nonprofit, EIN 68-0286784."}, "funders": {"path": "/funders", "title": "For Funders and Foundations · Eco Era", "desc": "Fund conservation that already works: more than thirty years protecting a Costa Rican rainforest, with patrols, research partners, water work and agreements with neighboring landowners."}}</script>
+<script type="application/json" id="ee-pages">{"home": {"path": "/", "title": "Eco Era · Protecting the Rainforest of Cerro Nara, Costa Rica", "desc": "Eco Era is a U.S. 501(c)(3) nonprofit protecting more than 10,000 acres of connected rainforest and watershed at Cerro Nara, Costa Rica, since 1991."}, "species": {"path": "/species", "title": "Wildlife of the Cerro Nara Rainforest · Eco Era", "desc": "Jaguars, tapirs, ocelots, scarlet macaws and hundreds more species documented on the Eco Era reserve in Costa Rica, including 54 mammals, 166 birds, 30 amphibians and 35 reptiles."}, "science": {"path": "/science", "title": "Rainforest Science at Cerro Nara · Eco Era", "desc": "Biological surveys, wildlife monitoring and water sampling from the headwaters to the river: how Eco Era studies the Costa Rican rainforest it protects."}, "posada": {"path": "/posada-natura", "title": "Visit the Rainforest at Posada Natura · Eco Era", "desc": "Stay at Posada Natura on the Naranjo River, in the same Costa Rican rainforest Eco Era protects. Time on the land helps sustain the conservation work."}, "about": {"path": "/about", "title": "About Eco Era · Protecting Cerro Nara Since 1991", "desc": "Since 1991, a collective of families has kept this Costa Rican rainforest intact. How Eco Era began, and how its work has grown."}, "board": {"path": "/board", "title": "Board of Directors · Eco Era", "desc": "Meet the board of directors of Eco Era, the U.S. 501(c)(3) nonprofit protecting the forests and watersheds of Cerro Nara, Costa Rica, since 1991."}, "support": {"path": "/support", "title": "Donate to Eco Era · Help Protect a Living Rainforest", "desc": "Give monthly or once to protect the forest's water, wildlife, old-growth trees and corridors. Eco Era is a U.S. 501(c)(3) nonprofit, EIN 68-0286784."}, "funders": {"path": "/funders", "title": "For Funders and Foundations · Eco Era", "desc": "Fund conservation that already works: more than thirty years protecting a Costa Rican rainforest, with patrols, research partners, water work and agreements with neighboring landowners."}}</script>
 <script>
 /* Google Analytics 4 for www.ecoera.org.
    EE_GA_ID is the Measurement ID of the site's GA4 web stream; leave it empty to switch tracking off.
@@ -1688,6 +1688,9 @@ main section img[data-hero-poster]{animation:none}
           </div>
         </div>
       </div>
+      <div style="display:flex;justify-content:center;margin-top:clamp(32px,4vw,52px)">
+        <a href="/board" data-nav="1" onClick="{{ goBoard }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);padding:15px 30px;border-radius:999px" style-hover="background-color:var(--ink);color:var(--cream)">Meet the board</a>
+      </div>
     </div>
   </section>
 
@@ -1808,6 +1811,80 @@ main section img[data-hero-poster]{animation:none}
 </main>
 </sc-if>
 
+<sc-if value="{{ isBoard }}">
+<main style="background:var(--cream)">
+  <section data-screen-label="Board intro" style="background:var(--cream);padding:clamp(130px,20vh,210px) clamp(20px,4vw,56px) clamp(40px,5vw,72px)">
+    <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+      <div style="font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--acc)">Governance</div>
+      <h1 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(44px,7vw,108px);line-height:.98;letter-spacing:-.03em;margin:0;color:var(--ink);text-wrap:balance">Board of Directors</h1>
+      <p style="font-size:clamp(16px,1.4vw,18.5px);line-height:1.75;color:var(--body);margin:6px 0 0;max-width:56ch">Eco Era is a U.S. 501(c)(3) nonprofit that has protected the forests and watersheds of Cerro Nara, Costa Rica, since 1991. Its board of directors oversees the organization and its work.</p>
+    </div>
+  </section>
+
+  <section data-screen-label="Board members" style="background:var(--cream);padding:0 clamp(20px,4vw,56px)">
+    <div style="max-width:1240px;margin:0 auto">
+      <article data-r="0" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(24px,4vw,64px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
+        <div style="flex:0 0 clamp(200px,24vw,320px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--sand)"><img loading="lazy" src="assets/board-vanessa-caldarelli.jpg" alt="Vanessa Caldarelli" style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="flex:1 1 420px;min-width:0;max-width:66ch;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)">President</div>
+          <h2 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-.015em;margin:0 0 4px;color:var(--ink)">Vanessa Caldarelli</h2>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">Vanessa is devoted to the protection of wild landscapes and biodiversity. As the daughter of Eco Era's founders, she developed an early connection to the land Eco Era protects in Costa Rica's Cerro Nara rainforest.</p>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">She spent several years living and practicing at Green Gulch Farm Zen Center, where she practiced Zen Buddhism, organic farming, and land stewardship. The Buddhist principles of interdependence and compassion continue to guide her approach to conservation.</p>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">In 2019, Vanessa co-founded Posada Natura, a nature-immersed retreat center located at the base of Eco Era's reserve. In 2021, she was appointed President of Eco Era, where she leads the organization's efforts to protect rainforest ecosystems in Costa Rica and foster a healthier relationship between people and nature.</p>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">Her work is also shaped by years spent living in rural Alaska, where she developed a deep appreciation for wilderness conservation and the protection of intact landscapes for future generations.</p>
+        </div>
+      </article>
+      <article data-r="0" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(24px,4vw,64px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
+        <div style="flex:0 0 clamp(200px,24vw,320px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--sand)"><img loading="lazy" src="assets/board-adrian-de-leon.jpg" alt="Adrian De Leon" style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="flex:1 1 420px;min-width:0;max-width:66ch;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)">Board member</div>
+          <h2 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-.015em;margin:0 0 4px;color:var(--ink)">Adrian De Leon</h2>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">Mr. De Leon was a co-founder and shareholder of the Los Angeles law firm Worldwide Crossing Law Group. He has extensive experience in EB-5 immigration investments, corporate formation, preparation of Reg S / Reg D offering memorandum, subscription agreements, and cross-border planning for foreign individuals and companies doing business in the United States. Prior to Worldwide Crossing, Mr. De Leon was a law clerk with the Las Vegas law firm, Chesnoff and Schonfeld, P.C., where he worked on several high-profile cases.</p>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">As a licensed attorney and entrepreneur, Mr. De Leon has served in an executive or advisory capacity for several companies. Mr. De Leon is the founder of Zalophus Global, LLC, a management and consulting firm focusing on cross-border transactions with special emphasis on Asia-United States and Latin America-United States transactions. Mr. De Leon is a special advisor to AI &amp; You, a non-profit 501(c)(3) organization focusing on Artificial Intelligence education and training for underrepresented communities.</p>
+        </div>
+      </article>
+      <article data-r="0" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(24px,4vw,64px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
+        <div style="flex:0 0 clamp(200px,24vw,320px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--sand)"><img loading="lazy" src="assets/board-celina-de-leon.jpg" alt="Celina De Leon" style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="flex:1 1 420px;min-width:0;max-width:66ch;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)">Board member</div>
+          <h2 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-.015em;margin:0 0 4px;color:var(--ink)">Celina De Leon</h2>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">Celina is the founder of Circle of Sacred Nature, a 501(c)(3) church, and the program director of Posada Natura Retreat Center, where she leads transformative experiences that help individuals reconnect with the natural world. Celina also co-directs Natura Care Programs, a holistic addiction recovery initiative that blends nature immersion with spiritual healing practices.</p>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">Celina's academic background includes a degree from Stanford University, a Fulbright scholarship, and a Masters in Divinity from the Graduate Theological Union. She has received professional training in spiritual care through chaplaincy and has spent over 20 years cultivating an approach that merges indigenous teachings with modern wellness practices. Her work is driven by a deep belief in the power of nature to heal and the importance of fostering ecological consciousness in today's world. As a mother of three, Celina draws her greatest inspiration from her children.</p>
+        </div>
+      </article>
+      <article data-r="0" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(24px,4vw,64px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
+        <div style="flex:0 0 clamp(200px,24vw,320px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--sand)"><img loading="lazy" src="assets/board-jessica-nelson.jpg" alt="Jessica Nelson" style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="flex:1 1 420px;min-width:0;max-width:66ch;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)">Board member</div>
+          <h2 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-.015em;margin:0 0 4px;color:var(--ink)">Jessica Nelson</h2>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">Born and raised in Southern New Mexico, Jess's journey has been deeply shaped by her connection to nature, especially watersheds. From a young age, she felt a call to understand the forces that shape our planet.</p>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">As a Creative Director, Jess believes that storytelling is a powerful tool not only for inspiring change but for promoting health and unity. Through her work, she seeks to create connections that help people feel more connected to each other, to themselves, and to the Earth. By fostering a deeper understanding and compassion for one another, Jess believes we can inspire the kind of collective care that's essential for taking care of the planet. Recognizing advertising's potential to influence culture and decision-making, Jess is committed to using it responsibly, ensuring that her work doesn't just connect people to brands, but to the world around them, and to a shared sense of responsibility for its future.</p>
+        </div>
+      </article>
+      <article data-r="0" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(24px,4vw,64px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
+        <div style="flex:0 0 clamp(200px,24vw,320px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--sand)"><img loading="lazy" src="assets/board-leo-raderman.jpg" alt="Leo Raderman" style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="flex:1 1 420px;min-width:0;max-width:66ch;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)">Board member</div>
+          <h2 style="font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-.015em;margin:0 0 4px;color:var(--ink)">Leo Raderman</h2>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">Leo Raderman is the Founder and Chairman of Psykia Institute, bringing over two decades of entrepreneurial and business experience to his work. Throughout his career, Leo has founded and led innovative companies, including the groundbreaking online film network IFILM.com, the world leader in large-scale and immersive video Obscura, and Nukotoys, known as "Silicon Valley's Toy Company." He is also the co-founder of the non-profits miraclefeet and The Grof Holotropic Foundation, the latter of which he co-founded with Dr. Stanislav Grof.</p>
+          <p style="font-size:15.5px;line-height:1.75;color:var(--body);margin:0">Leo holds a Master's degree in Systematic and Philosophical Theology from The Graduate Theological Union at U.C. Berkeley, and a Bachelor's degree in Psychology and Communication Studies from U.C.L.A.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section data-screen-label="Board more" style="background:var(--cream);padding:0 clamp(20px,4vw,56px) clamp(72px,9vw,128px)">
+    <div style="max-width:1240px;margin:0 auto;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:clamp(36px,5vw,64px);display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between">
+      <p style="font-family:'EB Garamond',serif;font-size:clamp(22px,2.2vw,30px);line-height:1.2;color:var(--ink);margin:0;max-width:30ch">More about how Eco Era is organized and funded.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a href="/about" data-nav="1" onClick="{{ goAbout }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);padding:15px 30px;border-radius:999px" style-hover="background-color:var(--ink);color:var(--cream)">About Eco Era</a>
+        <a href="/funders" data-nav="1" onClick="{{ goFunders }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);padding:15px 30px;border-radius:999px" style-hover="background-color:var(--ink);color:var(--cream)">For funders</a>
+      </div>
+    </div>
+  </section>
+</main>
+</sc-if>
+
 <footer style="background:var(--cream);padding:0 12px 12px">
   <div style="border-radius:28px;background:var(--ink);padding:clamp(56px,7vw,104px) clamp(20px,5vw,56px) clamp(24px,3vw,36px);overflow:hidden">
   <div style="max-width:1240px;margin:0 auto">
@@ -1824,6 +1901,7 @@ main section img[data-hero-poster]{animation:none}
           <a href="/science" data-nav="1" onClick="{{ goScience }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:14.5px;color:var(--cream);padding:0">Science</a>
           <a href="/posada-natura" data-nav="1" onClick="{{ goPosada }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:14.5px;color:var(--cream);padding:0">Visit Posada Natura</a>
           <a href="/about" data-nav="1" onClick="{{ goAbout }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:14.5px;color:var(--cream);padding:0">About</a>
+          <a href="/board" data-nav="1" onClick="{{ goBoard }}" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:14.5px;color:var(--cream);padding:0">Board</a>
         </div>
       </div>
       <div>
@@ -1874,6 +1952,8 @@ class Component extends DCLogic {
   nav = [
     ['species', 'Wildlife'], ['science', 'Science'], ['posada', 'Visit'], ['about', 'About']
   ];
+  // the Board page sits under About in the menu
+  navOn(id) { const pg = this.state.page; return pg === id || (id === 'about' && pg === 'board'); }
 
   speciesGroups = {
     Mammals: ["Baird's Tapir", 'Jaguar', 'Central American Squirrel Monkey', 'Bats', 'Ocelot', 'Puma', 'Oncilla', 'White-faced Capuchin', 'Mantled Howler Monkey', 'Three-Toed Sloth', 'Neotropical River Otter', 'Paca', 'Armadillo', 'Deer', 'Peccary', 'Anteaters'],
@@ -2190,7 +2270,8 @@ class Component extends DCLogic {
     posada: [],
     support: [],
     funders: [],
-    about: []
+    about: [],
+    board: []
   };
 
   chapters() { return this.chapterMap[this.state.page] || []; }
@@ -2503,19 +2584,19 @@ class Component extends DCLogic {
       isHome: st.page === 'home',
       isSpecies: st.page === 'species', isScience: st.page === 'science',
       isPosada: st.page === 'posada', isSupport: st.page === 'support',
-      isFunders: st.page === 'funders', isAbout: st.page === 'about',
+      isFunders: st.page === 'funders', isAbout: st.page === 'about', isBoard: st.page === 'board',
       goHome: this.link(() => this.go('home')),
       goSpecies: this.link(() => this.go('species')), goScience: this.link(() => this.go('science')), goPractice: () => { this.go('science'); this.openFinding(4); },
       goPosada: this.link(() => this.go('posada')), goSupport: this.link(() => this.go('support')),
-      goFunders: this.link(() => this.go('funders')), goAbout: this.link(() => this.go('about')),
+      goFunders: this.link(() => this.go('funders')), goAbout: this.link(() => this.go('about')), goBoard: this.link(() => this.go('board')),
       mob: !!st.mob, wideNav: !st.mob, menuOpen: !!(st.mob && st.menuOpen), menuLabel: st.menuOpen ? 'Close' : 'Menu',
       toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
       goSupportMob: this.link(() => { this.setState({ menuOpen: false }); this.go('support'); }),
       navItems: this.nav.map(([id, label]) => ({
         id, label, href: (this.pageMeta()[id] || {}).path || '/', go: this.link(() => this.go(id)), goMob: this.link(() => { this.setState({ menuOpen: false }); this.go(id); }),
-        col: st.page === id ? 'var(--ink)' : 'color-mix(in srgb,var(--ink) 62%,transparent)',
-        bg: st.page === id ? 'var(--sand)' : 'transparent',
-        line: st.page === id ? A : 'transparent'
+        col: this.navOn(id) ? 'var(--ink)' : 'color-mix(in srgb,var(--ink) 62%,transparent)',
+        bg: this.navOn(id) ? 'var(--sand)' : 'transparent',
+        line: this.navOn(id) ? A : 'transparent'
       })),
       partTabs: this.parts.map(([num, short], i) => ({
         num, short,

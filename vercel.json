@@ -14,6 +14,7 @@
     { "source": "/donor-ask", "destination": "/support", "permanent": true },
     { "source": "/contact", "destination": "/about", "permanent": true },
     { "source": "/about-5", "destination": "/about", "permanent": true },
+    { "source": "/members", "destination": "/board", "permanent": true },
     { "source": "/media", "destination": "/about", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/es", "destination": "/", "permanent": true },

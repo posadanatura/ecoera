@@ -49,10 +49,10 @@ function withHead(src, p) {
 const webp = (src) => src.replace(/(^|[^\w/.-])(assets\/[\w./-]+?)\.jpg\b/g,
   (all, pre, base) => (fs.existsSync(base + '.webp') ? pre + base + '.webp' : all));
 
-// Every page file carries the template for all seven views. Photos that load
+// Every page file carries the template for all the views. Photos that load
 // straight away in another view's section would download on every page, so on
 // each page those become lazy; the page's own photos are left as they are.
-const VIEW = { home: 'isHome', species: 'isSpecies', science: 'isScience', posada: 'isPosada', about: 'isAbout', support: 'isSupport', funders: 'isFunders' };
+const VIEW = { home: 'isHome', species: 'isSpecies', science: 'isScience', posada: 'isPosada', about: 'isAbout', board: 'isBoard', support: 'isSupport', funders: 'isFunders' };
 function viewRanges(src) {
   const out = [], open = /<sc-if value="\{\{ (is[A-Za-z]+) \}\}"[^>]*>/g;
   let m;
